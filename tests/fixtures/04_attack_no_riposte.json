@@ -1,0 +1,13 @@
+{
+  "name": "attack_no_riposte",
+  "description": "Left attacks; right is hit but does not parry or stop-hit (tries to avoid and fails, t.106.3.b). Both lights. Attack keeps priority.",
+  "expected": {"point": "left", "reason_contains": "attack keeps priority"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "left"},
+      {"t": 0.10, "kind": "lunge", "side": "left"},
+      {"t": 0.30, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.33, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

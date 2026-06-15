@@ -1,0 +1,13 @@
+{
+  "name": "stophit_on_simple_attack",
+  "description": "Right makes a SIMPLE attack; left stop-hits and even lands first — but a stop-hit on a simple attack carries no priority (t.106.3.a). Attack scores.",
+  "expected": {"point": "right", "reason_contains": "carries no priority"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "right"},
+      {"t": 0.10, "kind": "attack_start", "side": "left"},
+      {"t": 0.20, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.34, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

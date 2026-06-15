@@ -1,0 +1,13 @@
+{
+  "name": "delayed_riposte",
+  "description": "Right attacks; left parries but pauses before riposting (delayed riposte, t.106.3.c). Right renews (remise) within lockout and keeps the hit.",
+  "expected": {"point": "right", "reason_contains": "remise"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "right"},
+      {"t": 0.20, "kind": "parry", "side": "left"},
+      {"t": 0.55, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.58, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

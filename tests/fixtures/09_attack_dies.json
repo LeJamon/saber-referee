@@ -1,0 +1,15 @@
+{
+  "name": "attack_dies",
+  "description": "Left starts an attack then withdraws the arm (attack dies). Right then attacks properly and both land. Priority passed to right.",
+  "expected": {"point": "right", "reason_contains": "right began a proper attack"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "left"},
+      {"t": 0.18, "kind": "attack_dies", "side": "left"},
+      {"t": 0.24, "kind": "attack_start", "side": "right"},
+      {"t": 0.30, "kind": "lunge", "side": "right"},
+      {"t": 0.40, "kind": "touch", "side": "right", "data": {"target": "valid"}},
+      {"t": 0.42, "kind": "touch", "side": "left", "data": {"target": "valid"}}
+    ]
+  }
+}

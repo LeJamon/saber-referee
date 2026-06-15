@@ -1,0 +1,63 @@
+# Saber Referee Assistant — tunable parameters (see SPEC.md §10).
+# The judgment knobs ARE the rulebook. When two referees would disagree,
+# turn a knob here; never retrain.
+
+judge:
+  # Electrical: max gap between the two hits for both lights to register.
+  # Saber is short (~170 ms). NOTE: this numeric value is NOT in the Technical
+  # Rules (they say "interval of fencing time"); it lives in the FIE MATERIAL
+  # Rules / apparatus spec. VERIFY there.
+  lockout_window: 0.170
+  # Refereeing judgment: operationalises t.106.1 "simultaneous conception and
+  # execution" — two attacks beginning within this window are simultaneous.
+  simul_window: 0.050
+  # Refereeing judgment: the "one period of fencing time" (t.103.2 / t.106.4.e)
+  # by which a stop-hit must precede a compound attack to be "in time".
+  stophit_lead: 0.080
+  # Refereeing judgment: max parry->riposte gap for the riposte to count as
+  # immediate (t.105.1); beyond it a delayed riposte cedes to the remise.
+  riposte_window: 0.250
+  # Minimum evidence confidence to emit a call instead of abstaining.
+  abstain_threshold: 0.60
+
+perception:
+  # Arm angles (degrees): shoulder-elbow-wrist interior angle. ~180 = straight.
+  arm_straight: 160.0
+  arm_bent: 100.0
+  # Forward body velocity (px/s) classed as a lunge. CALIBRATE on real footage.
+  lunge_v: 800.0
+  # Max forward velocity (px/s) to still count as a stationary point in line.
+  inline_speed_max: 150.0
+  # Relative blade speed (px/s) for a genuine blade contact. CALIBRATE.
+  contact_v: 300.0
+  # Extra margin (px) around the torso box for camera-only touch detection.
+  target_margin: 40.0
+  # Blade search-cone half-angle (radians) around the forearm direction.
+  cone_half: 0.50
+  # Max distance (px) a blade segment may start from the guard. CALIBRATE.
+  guard_tol: 25.0
+  # Min motion-mask overlap fraction for a blade candidate.
+  motion_min: 0.30
+  # Max expected blade length (px) in frame. CALIBRATE to camera/zoom.
+  max_blade_len: 400.0
+  # Blade source: "pose" derives the ray from the hand/forearm (blur-immune,
+  # works at club frame rates); "image" uses the LSD tracker (needs a visible
+  # blade, i.e. high fps).
+  blade_source: pose
+  # Blade length as a multiple of the forearm length (wrist-elbow). CALIBRATE.
+  blade_len_scale: 3.0
+  # Fraction of the blade nearest the guard counted as the "fort" (t.104: ~1/3).
+  blade_fort_fraction: 0.33
+  # Temporal smoothing of pose keypoints (EMA weight on history): 0 = raw/jittery,
+  # higher = steadier but laggier. CALIBRATE against the action speed.
+  pose_smoothing: 0.5
+  # Pose backend (rtmlib). model: "body" (COCO-17, fast) or "wholebody"
+  # (133 kpts incl. hands → blade direction from the hand axis; heavier, but the
+  # right choice for close footage where the hands are clear).
+  pose_model: body
+  # mode: lightweight | balanced | performance.
+  pose_mode: balanced
+  pose_backend: onnxruntime
+  # device: "cpu" | "cuda" (onnxruntime CUDA/TensorRT EP on an NVIDIA box, e.g.
+  # the DGX Spark — see config.spark.yaml and docs/streaming.md).
+  pose_device: cpu

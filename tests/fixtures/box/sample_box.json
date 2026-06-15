@@ -1,0 +1,6 @@
+{
+  "hits": [
+    {"t": 0.35, "side": "left", "target": "valid"},
+    {"t": 0.38, "side": "right", "target": "valid"}
+  ]
+}

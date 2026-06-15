@@ -1,0 +1,13 @@
+{
+  "name": "parry_riposte",
+  "description": "Right attacks; left parries and ripostes immediately (t.105). The remise by right also lands within lockout but the immediate riposte annuls it (t.106.4.f).",
+  "expected": {"point": "left", "reason_contains": "riposted immediately"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "right"},
+      {"t": 0.20, "kind": "parry", "side": "left"},
+      {"t": 0.35, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.38, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

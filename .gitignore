@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environment (uv.lock IS committed; .venv is not)
+.venv/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Cloned reference dataset — separate repo, large; not part of this project
+/fencing-ai-referee/
+
+# Generated media (annotated clips, GIFs, downloaded footage)
+*.mp4
+*.gif
+
+# Scratch
+/tmp/
+*.log

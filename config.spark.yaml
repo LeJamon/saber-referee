@@ -1,0 +1,33 @@
+# Saber Referee Assistant — DGX Spark (GB10) live-streaming config.
+# Use with:  saberref serve --in <rtsp> --out <rtsp> --codec h264_nvenc --config config.spark.yaml
+# See docs/streaming.md. Differs from config.yaml only in the GPU/perception knobs.
+
+judge:
+  lockout_window: 0.170
+  simul_window: 0.050
+  stophit_lead: 0.080
+  riposte_window: 0.250
+  # Live club use: lower than the 0.60 default so clear phrases commit rather
+  # than abstain. Raise it if you get over-confident calls. CALIBRATE.
+  abstain_threshold: 0.50
+
+perception:
+  arm_straight: 160.0
+  arm_bent: 100.0
+  lunge_v: 800.0
+  inline_speed_max: 150.0
+  contact_v: 300.0
+  target_margin: 40.0
+  cone_half: 0.50
+  guard_tol: 25.0
+  motion_min: 0.30
+  max_blade_len: 400.0
+  blade_source: pose
+  blade_len_scale: 3.0
+  blade_fort_fraction: 0.33
+  pose_smoothing: 0.5
+  # GB10 runs the heavy model live: hand-axis blade (133 kpts) at full quality.
+  pose_model: wholebody
+  pose_mode: performance
+  pose_backend: onnxruntime
+  pose_device: cuda

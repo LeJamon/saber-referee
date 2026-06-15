@@ -1,0 +1,11 @@
+{
+  "name": "off_target",
+  "description": "Both hits land below the waist (off valid target, t.97/t.98). No point.",
+  "expected": {"point": "none", "reason_contains": "off valid target"},
+  "timeline": {
+    "events": [
+      {"t": 0.30, "kind": "touch", "side": "left", "data": {"target": "off"}},
+      {"t": 0.33, "kind": "touch", "side": "right", "data": {"target": "off"}}
+    ]
+  }
+}

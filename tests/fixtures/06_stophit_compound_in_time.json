@@ -1,0 +1,13 @@
+{
+  "name": "stophit_compound_in_time",
+  "description": "Right launches a COMPOUND attack; left stop-hits and lands in time, before the final movement arrives (t.106.4.e). Stop-hit scores.",
+  "expected": {"point": "left", "reason_contains": "stop-hit landed in time"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "right", "data": {"compound": true}},
+      {"t": 0.12, "kind": "attack_start", "side": "left"},
+      {"t": 0.22, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.36, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

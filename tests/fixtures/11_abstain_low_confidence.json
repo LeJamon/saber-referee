@@ -1,0 +1,12 @@
+{
+  "name": "abstain_low_confidence",
+  "description": "Camera-only touch detection with low confidence (no apparatus). The call would be left, but evidence is below threshold, so the system abstains.",
+  "expected": {"point": "abstain", "reason_contains": "referee review"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "left", "confidence": 0.9},
+      {"t": 0.10, "kind": "lunge", "side": "left", "confidence": 0.9},
+      {"t": 0.30, "kind": "touch", "side": "left", "data": {"target": "valid"}, "confidence": 0.4}
+    ]
+  }
+}

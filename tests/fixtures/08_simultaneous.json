@@ -1,0 +1,15 @@
+{
+  "name": "simultaneous",
+  "description": "Both attack together (within the simultaneity window) and both land — simultaneous conception and execution (t.106.1). No point.",
+  "expected": {"point": "none", "reason_contains": "simultaneous"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "left"},
+      {"t": 0.03, "kind": "attack_start", "side": "right"},
+      {"t": 0.10, "kind": "lunge", "side": "left"},
+      {"t": 0.11, "kind": "lunge", "side": "right"},
+      {"t": 0.30, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.31, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

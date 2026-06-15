@@ -1,0 +1,13 @@
+{
+  "name": "stophit_compound_late",
+  "description": "Right launches a COMPOUND attack; left stop-hits but NOT in time (t.106.4.e fails). Attack keeps priority.",
+  "expected": {"point": "right", "reason_contains": "not in time"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "right", "data": {"compound": true}},
+      {"t": 0.12, "kind": "attack_start", "side": "left"},
+      {"t": 0.30, "kind": "touch", "side": "left", "data": {"target": "valid"}},
+      {"t": 0.34, "kind": "touch", "side": "right", "data": {"target": "valid"}}
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "no_touch",
+  "description": "Actions occur but nobody lands. No point.",
+  "expected": {"point": "none", "reason_contains": "No touch detected"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "left"},
+      {"t": 0.10, "kind": "lunge", "side": "left"}
+    ]
+  }
+}

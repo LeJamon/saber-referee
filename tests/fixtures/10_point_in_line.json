@@ -1,0 +1,14 @@
+{
+  "name": "point_in_line",
+  "description": "Left establishes a point in line before right's attack. Right attacks without deflecting the blade (t.102.1/t.106.4.a). Line holds priority.",
+  "expected": {"point": "left", "reason_contains": "point in line"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "point_in_line", "side": "left"},
+      {"t": 0.30, "kind": "attack_start", "side": "right"},
+      {"t": 0.36, "kind": "lunge", "side": "right"},
+      {"t": 0.45, "kind": "touch", "side": "right", "data": {"target": "valid"}},
+      {"t": 0.48, "kind": "touch", "side": "left", "data": {"target": "valid"}}
+    ]
+  }
+}

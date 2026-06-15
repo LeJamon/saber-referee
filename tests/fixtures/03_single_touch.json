@@ -1,0 +1,12 @@
+{
+  "name": "single_touch",
+  "description": "Only one fencer lands a valid touch. Priority is irrelevant.",
+  "expected": {"point": "left", "reason_contains": "Only left landed a valid touch"},
+  "timeline": {
+    "events": [
+      {"t": 0.00, "kind": "attack_start", "side": "left"},
+      {"t": 0.10, "kind": "lunge", "side": "left"},
+      {"t": 0.30, "kind": "touch", "side": "left", "data": {"target": "valid"}}
+    ]
+  }
+}
